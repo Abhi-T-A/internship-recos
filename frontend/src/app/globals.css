@@ -1,0 +1,246 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+
+/*
+ * Design tokens.
+ * Values are the team's defined palette from globals.css (UI spec section 3, [Defined]).
+ * The brief's alternative "Midnight Navy + Champagne" palette is kept below, commented out,
+ * so the team can switch with a one-line change. See docs/DECISIONS.md, item 1.
+ */
+:root {
+  --primary: #14243a;
+  --primary-dark: #0b1727;
+  --primary-light: #1c3553;
+  /* Text/icons on a --primary fill. */
+  --on-primary: #ffffff;
+  /* Sidebar, mobile drawer and toasts stay navy in both themes. */
+  --chrome: #0b1727;
+  --chrome-active: #1c3553;
+
+  --accent: #d8c19a;
+  --accent-light: #e9dcc5;
+  --accent-dark: #b99b6c;
+  /* Text on --accent-light (tags, avatar, Featured badge). */
+  --on-accent-light: #0b1727;
+
+  --background: #f8f6f1;
+  --surface: #ffffff;
+  --surface-muted: #f1eee7;
+
+  --text-primary: #202b3c;
+  --text-secondary: #64748b;
+  /* Spec 7.2: #94A3B8 fails AA for text. Used for placeholders and disabled text only. */
+  --text-muted: #94a3b8;
+  --text-inverse: #ffffff;
+
+  --border: #e5e7eb;
+  --border-accent: #d8c19a;
+
+  --success: #16845b;
+  --success-bg: #e8f5ee;
+  /* Spec 7.2: --warning and --error fail AA as small text; darker text variants added. */
+  --warning: #d99a28;
+  --warning-bg: #fff5df;
+  --warning-text: #8a5a00;
+  --error: #dc4545;
+  --error-bg: #fdecec;
+  --error-text: #b42323;
+  --info: #3976c6;
+  --info-bg: #eaf2fc;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  --shadow-sm: 0 2px 8px rgba(20, 36, 58, 0.05);
+  --shadow-md: 0 8px 24px rgba(20, 36, 58, 0.08);
+  --shadow-lg: 0 16px 40px rgba(20, 36, 58, 0.12);
+  --focus-ring: rgba(20, 36, 58, 0.1);
+
+  color-scheme: light;
+}
+
+/*
+ * Dark theme [Proposed]: same navy + champagne family. Surfaces are deep navy, and
+ * champagne takes over as the primary colour for headings and primary buttons.
+ * Applied by data-theme="dark" on <html>, set before paint by the script in app/layout.tsx.
+ */
+:root[data-theme="dark"] {
+  --primary: #e6d3b0;
+  --primary-dark: #0b1727;
+  --primary-light: #f2e5cc;
+  --on-primary: #0b1727;
+  --chrome: #08111e;
+  --chrome-active: #17263d;
+
+  --accent: #d8c19a;
+  --accent-light: #3a3226;
+  --accent-dark: #d4b886;
+  --on-accent-light: #efe2c7;
+
+  --background: #0d1524;
+  --surface: #142033;
+  --surface-muted: #1b2a40;
+
+  --text-primary: #e5e9f0;
+  --text-secondary: #9ba7b9;
+  --text-muted: #6c7a8f;
+  --text-inverse: #ffffff;
+
+  --border: #26354c;
+  --border-accent: #b99b6c;
+
+  --success: #43c08d;
+  --success-bg: #123226;
+  --warning: #e3ab4a;
+  --warning-bg: #352a12;
+  --warning-text: #f3c873;
+  --error: #e25656;
+  --error-bg: #3a1b1f;
+  --error-text: #ff9d9d;
+  --info: #74a7ea;
+  --info-bg: #142842;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.5);
+  --focus-ring: rgba(230, 211, 176, 0.18);
+
+  color-scheme: dark;
+}
+
+/*
+ * Brief palette (alternative). To use it, replace the matching values above:
+ *   --primary #101B35, --primary-light #263653, --accent #D6C19A, --background #F7F7F5,
+ *   --text-primary #182238, --text-secondary #707887, --success #258568,
+ *   --warning #D69B42, --error #C65353
+ */
+
+@theme inline {
+  --color-primary: var(--primary);
+  --color-primary-dark: var(--primary-dark);
+  --color-primary-light: var(--primary-light);
+  --color-on-primary: var(--on-primary);
+  --color-chrome: var(--chrome);
+  --color-chrome-active: var(--chrome-active);
+  --color-on-accent-light: var(--on-accent-light);
+  --color-accent: var(--accent);
+  --color-accent-light: var(--accent-light);
+  --color-accent-dark: var(--accent-dark);
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-ink: var(--text-primary);
+  --color-ink-secondary: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+  --color-ink-inverse: var(--text-inverse);
+  --color-line: var(--border);
+  --color-line-accent: var(--border-accent);
+  --color-success: var(--success);
+  --color-success-bg: var(--success-bg);
+  --color-warning: var(--warning);
+  --color-warning-bg: var(--warning-bg);
+  --color-warning-text: var(--warning-text);
+  --color-error: var(--error);
+  --color-error-bg: var(--error-bg);
+  --color-error-text: var(--error-text);
+  --color-info: var(--info);
+  --color-info-bg: var(--info-bg);
+
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+
+  --font-sans: "Inter Variable", Arial, Helvetica, sans-serif;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--background);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Spec 7.3: a 2 px visible focus ring on every control reached by keyboard. */
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.sidebar :focus-visible {
+  outline-color: var(--accent);
+}
+
+/* Team base classes ([Defined] in globals.css, kept for compatibility). */
+@layer components {
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .input-field {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    color: var(--text-primary);
+    font-size: 15px;
+    line-height: 22px;
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+  .input-field::placeholder {
+    color: var(--text-muted);
+  }
+  .input-field:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--focus-ring);
+  }
+  .input-field[aria-invalid="true"] {
+    border-color: var(--error);
+  }
+  .input-field:disabled {
+    background: var(--surface-muted);
+    color: var(--text-muted);
+    cursor: not-allowed;
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--accent-light);
+    color: var(--on-accent-light);
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
